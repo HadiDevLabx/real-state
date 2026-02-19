@@ -452,9 +452,22 @@ The wraparound terrace offers stunning views of Central Park and the Manhattan s
 
             {/* Content Area */}
             <div className="flex-1 min-w-0">
-              {/* Desktop Split View */}
+              {/*
+                * Desktop Split View: Sticky Map + Scrollable Property List
+                *
+                * How it works:
+                * - The outer flex container has a fixed viewport-relative height
+                *   (h-[calc(100vh-200px)]) so it never grows beyond the screen.
+                * - Left column (w-3/5, overflow-y-auto): the property cards scroll
+                *   independently inside this fixed-height column.
+                * - Right column (w-2/5): the MapView fills the same fixed height
+                *   and has no overflow, so it stays visually "sticky" while the
+                *   left side scrolls.
+                * - Hovering a card calls setSelectedProperty, which highlights the
+                *   matching price-marker on the map in real time.
+                */}
               <div className="hidden lg:flex h-[calc(100vh-200px)]">
-                {/* Property List */}
+                {/* Property List — scrolls inside the fixed-height container */}
                 <div className="w-3/5 overflow-y-auto">
                   <div className="p-6">
                     {loading ? (
@@ -513,7 +526,7 @@ The wraparound terrace offers stunning views of Central Park and the Manhattan s
                   </div>
                 </div>
 
-                {/* Map View */}
+                {/* Map View — fills the same fixed height, no overflow = stays sticky */}
                 <div className="w-2/5 border-l border-border">
                   <MapView
                     properties={filteredProperties}
